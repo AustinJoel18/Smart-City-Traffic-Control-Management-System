@@ -30,6 +30,7 @@ const Login = () => {
     try {
       const response = await api.post('/auth/login', formData);
       login(response.data.token, response.data.user);
+      console.log(response.data.token, response.data.user);
       navigate('/dashboard');
     } catch (err) {
       setError(err.response?.data?.error || 'Login failed');

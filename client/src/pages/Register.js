@@ -40,6 +40,7 @@ const Register = () => {
   const fetchLocations = async () => {
     try {
       const response = await api.get('/locations').catch(() => null);
+      console.log(response);
       if (response && response.data) {
         setLocations(response.data);
       }
@@ -105,9 +106,11 @@ const Register = () => {
       }
 
       const response = await api.post(endpoint, payload);
+      console.log(response);
       login(response.data.token, response.data.user);
       navigate('/dashboard');
     } catch (err) {
+      console.log(err)
       setError(err.response?.data?.error || 'Registration failed');
     } finally {
       setLoading(false);
